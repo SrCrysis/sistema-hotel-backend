@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>{{ titulo }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>{{ titulo }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for campo in form %}
+        <div class="mb-3">
+            <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}:</label>
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+        {% endfor %}
+
+        <div class="d-flex justify-content-end gap-2">
+            <a href="{{ url_volver }}" class="btn btn-info">Volver</a>
+            <button type="reset" class="btn btn-secondary">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Listado de Hoteles</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Listado de Hoteles</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'crear_hotel' %}" class="btn btn-primary">Agregar Hotel</a>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-striped table-hover" id="hoteles">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Web</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th>Habilitado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for hotel in object_list %}
+                <tr>
+                    <td>{{ hotel.id }}</td>
+                    <td>{{ hotel.nombre }}</td>
+                    <td>{{ hotel.web|default_if_none:"" }}</td>
+                    <td>{{ hotel.correo|default_if_none:"" }}</td>
+                    <td>{{ hotel.telefono|default_if_none:"" }}</td>
+                    <td>{{ hotel.direccion|default_if_none:"" }}</td>
+                    <td>{% if hotel.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+                    <td class="text-center align-middle">
+                        <a href="{% url 'actualizar_hotel' hotel.id %}" class="btn btn-success btn-sm"
+                            title="Editar {{ hotel.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.onload = function () {
+        $('#hoteles').DataTable({
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-center',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+    }
+</script>
+{% endblock %}

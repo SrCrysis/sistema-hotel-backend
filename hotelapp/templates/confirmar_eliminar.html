@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>{{ titulo }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>{{ titulo }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <form method="post">
+            {% csrf_token %}
+
+            <p>¿Está seguro de eliminar "{{ object }}"?</p>
+
+            <a href="{{ url_volver }}" class="btn btn-info">Volver</a>
+            <input type="submit" class="btn btn-danger" value="Eliminar">
+        </form>
+    </div>
+</div>
+{% endblock %}

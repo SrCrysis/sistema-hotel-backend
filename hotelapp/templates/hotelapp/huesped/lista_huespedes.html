@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Listado de Huéspedes</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Listado de Huéspedes</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'crear_huesped' %}" class="btn btn-primary">Agregar Huésped</a>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-striped table-hover" id="huespedes">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Nacionalidad</th>
+                    <th>Habilitado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for huesped in object_list %}
+                <tr>
+                    <td>{{ huesped.id }}</td>
+                    <td>{{ huesped.nombre }} {{ huesped.apellido }}</td>
+                    <td>{{ huesped.rut|default_if_none:"" }}</td>
+                    <td>{{ huesped.email }}</td>
+                    <td>{{ huesped.telefono }}</td>
+                    <td>{{ huesped.nacionalidad|default_if_none:"" }}</td>
+                    <td>{% if huesped.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+                    <td class="text-center align-middle">
+                        <a href="{% url 'actualizar_huesped' huesped.id %}" class="btn btn-success btn-sm"
+                            title="Editar {{ huesped }}"><i class="bi bi-pencil-fill"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.onload = function () {
+        $('#huespedes').DataTable({
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-center',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+    }
+</script>
+{% endblock %}
