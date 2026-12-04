@@ -1,0 +1,38 @@
+[
+  {
+    "model": "hotelapp.ubicacionhabitacion",
+    "pk": 1,
+    "fields": {
+      "codigo": "P1",
+      "ubicacion": "Piso 1",
+      "descripcion": "Primer piso del hotel.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.ubicacionhabitacion",
+    "pk": 2,
+    "fields": {
+      "codigo": "P2",
+      "ubicacion": "Piso 2",
+      "descripcion": "Segundo piso del hotel.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.ubicacionhabitacion",
+    "pk": 3,
+    "fields": {
+      "codigo": "P3",
+      "ubicacion": "Piso 3",
+      "descripcion": "Tercer piso del hotel.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  }
+]

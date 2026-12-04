@@ -1,0 +1,46 @@
+[
+  {
+    "model": "hotelapp.estadohabitacion",
+    "pk": 1,
+    "fields": {
+      "estado": "Operativa",
+      "descripcion": "Habitación en buen estado, lista para ser utilizada.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.estadohabitacion",
+    "pk": 2,
+    "fields": {
+      "estado": "En limpieza",
+      "descripcion": "Habitación en proceso de limpieza o aseo.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.estadohabitacion",
+    "pk": 3,
+    "fields": {
+      "estado": "En mantención",
+      "descripcion": "Habitación con reparaciones o mantenimiento en curso.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.estadohabitacion",
+    "pk": 4,
+    "fields": {
+      "estado": "Fuera de servicio",
+      "descripcion": "Habitación que no puede ser utilizada temporalmente.",
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Gestión de Habitación</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Gestión de Habitación</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_numero" class="form-label">Número:</label>
+                {{ form.numero }}
+                {{ form.numero.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_precio_noche" class="form-label">Precio por noche:</label>
+                {{ form.precio_noche }}
+                {{ form.precio_noche.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_tipo" class="form-label">Tipo:</label>
+                {{ form.tipo }}
+                {{ form.tipo.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_estado" class="form-label">Estado:</label>
+                {{ form.estado }}
+                {{ form.estado.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_ubicacion" class="form-label">Ubicación:</label>
+                {{ form.ubicacion }}
+                {{ form.ubicacion.errors }}
+            </div>
+
+            <div class="col">
+                <label for="id_hotel" class="form-label">Hotel:</label>
+                {{ form.hotel }}
+                {{ form.hotel.errors }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-check">
+                    {{ form.disponible }}
+                    <label for="id_disponible" class="form-check-label">Disponible</label>
+                </div>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <a href="{% url 'listado_habitaciones' %}" class="btn btn-info">Volver</a>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Listado de Habitaciones</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Listado de Habitaciones</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'crear_habitacion' %}" class="btn btn-primary">Agregar Habitación</a>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-striped table-hover" id="habitaciones">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Número</th>
+                    <th>Tipo</th>
+                    <th>Estado</th>
+                    <th>Ubicación</th>
+                    <th>Precio por noche</th>
+                    <th>Disponible</th>
+                    <th>Habilitado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for habitacion in object_list %}
+                <tr>
+                    <td>{{ habitacion.id }}</td>
+                    <td>{{ habitacion.numero }}</td>
+                    <td>{{ habitacion.tipo }}</td>
+                    <td>{{ habitacion.estado }}</td>
+                    <td>{{ habitacion.ubicacion.ubicacion }}</td>
+                    <td>${{ habitacion.precio_noche }}</td>
+                    <td>{% if habitacion.disponible %}Sí{% else %}No{% endif %}</td>
+                    <td>{% if habitacion.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td>
+                    <td class="text-center align-middle">
+                        <a href="{% url 'actualizar_habitacion' habitacion.id %}" class="btn btn-success btn-sm"
+                            title="Editar habitación {{ habitacion.numero }}"><i class="bi bi-pencil-fill"></i></a>
+                        <a href="{% url 'detalle_habitacion' habitacion.id %}" class="btn btn-info btn-sm"
+                            title="Detalle habitación {{ habitacion.numero }}"><i class="bi bi-eyeglasses"></i></a>
+                        <a href="{% url 'eliminar_habitacion' habitacion.id %}" class="btn btn-danger btn-sm"
+                            title="Eliminar habitación {{ habitacion.numero }}"><i class="bi bi-trash3-fill"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.onload = function () {
+        $('#habitaciones').DataTable({
+            columnDefs: [
+                {
+                    targets: -1,
+                    className: 'dt-body-center',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+[
+  {
+    "model": "hotelapp.tipohabitacion",
+    "pk": 1,
+    "fields": {
+      "nombre": "Simple",
+      "descripcion": "Habitación con una cama de una plaza.",
+      "capacidad": 1,
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.tipohabitacion",
+    "pk": 2,
+    "fields": {
+      "nombre": "Doble",
+      "descripcion": "Habitación con dos camas o una cama matrimonial.",
+      "capacidad": 2,
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.tipohabitacion",
+    "pk": 3,
+    "fields": {
+      "nombre": "Familiar",
+      "descripcion": "Habitación amplia para familias.",
+      "capacidad": 4,
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotelapp.tipohabitacion",
+    "pk": 4,
+    "fields": {
+      "nombre": "Suite",
+      "descripcion": "Habitación de categoría superior con sala de estar.",
+      "capacidad": 3,
+      "habilitado": true,
+      "created_at": "2026-11-22T00:00:00Z",
+      "updated_at": "2026-11-22T00:00:00Z"
+    }
+  }
+]
