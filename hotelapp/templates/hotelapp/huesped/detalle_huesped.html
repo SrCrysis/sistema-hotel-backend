@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Detalle Tipo de habitación</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Detalle: {{ object }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-bordered">
+            <tr><th>Id</th><td>{{ object.id }}</td></tr>
+            <tr><th>Nombre</th><td>{{ object.nombre }} {{ object.apellido }}</td></tr>
+            <tr><th>RUT</th><td>{{ object.rut|default_if_none:"" }}</td></tr>
+            <tr><th>Email</th><td>{{ object.email }}</td></tr>
+            <tr><th>Teléfono</th><td>{{ object.telefono }}</td></tr>
+            <tr><th>Nacionalidad</th><td>{{ object.nacionalidad|default_if_none:"" }}</td></tr>
+            <tr><th>Fecha de nacimiento</th><td>{{ object.fecha_nacimiento|date:"d/m/Y" }}</td></tr>
+            <tr><th>Dirección</th><td>{{ object.direccion|default_if_none:"" }}</td></tr>
+            <tr><th>Hotel</th><td>{{ object.hotel|default_if_none:"" }}</td></tr>
+            <tr><th>Habilitado</th><td>{% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td></tr>
+            <tr><th>Fecha de creación</th><td>{{ object.created_at }}</td></tr>
+            <tr><th>Última actualización</th><td>{{ object.updated_at }}</td></tr>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_tipos' %}" class="btn btn-info">Volver</a>
+        <a href="{% url 'actualizar_tipo' object.id %}" class="btn btn-success">Editar</a>
+    </div>
+</div>
+{% endblock %}
+{% url 'listado_huespedes' %} {% url 'actualizar_huesped' object.id %}

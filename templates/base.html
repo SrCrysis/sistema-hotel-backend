@@ -21,7 +21,6 @@
 </head>
 
 <body>
-    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'inicio' %}">🏨 Sistema de Hotel</a>
@@ -34,20 +33,43 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'inicio' %}">Inicio</a>
                     </li>
-                    {# Los demás enlaces se agregan en 4B y 4C, cuando existan sus rutas #}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_habitaciones' %}">Habitaciones</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_tipos' %}">Tipos de habitación</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_hoteles' %}">Hoteles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_huespedes' %}">Huéspedes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_reservas' %}">Reservas</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">Catálogos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'listado_estados' %}">Estados de habitación</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_ubicaciones' %}">Ubicaciones de habitación</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listado_direcciones' %}">Direcciones</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- CONTENIDO -->
     <div class="container min-vh-100">
         <br>
         {% block contenido %}
         {% endblock %}
     </div>
 
-    <!-- FOOTER -->
     <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top container">
         <div class="col-md-4 d-flex align-items-center"><strong>🏨 Sistema de Hotel</strong></div>
         <p class="mb-0">Sistema de gestión hotelera</p>

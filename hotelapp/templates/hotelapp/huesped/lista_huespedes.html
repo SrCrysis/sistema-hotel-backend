@@ -50,6 +50,11 @@
                     <td class="text-center align-middle">
                         <a href="{% url 'actualizar_huesped' huesped.id %}" class="btn btn-success btn-sm"
                             title="Editar {{ huesped }}"><i class="bi bi-pencil-fill"></i></a>
+                        <a href="{% url 'detalle_huesped' huesped.id %}" class="btn btn-info btn-sm"
+                            title="Detalle {{ huesped.nombre }}"><i class="bi bi-eyeglasses"></i></a>
+                        <a href="{% url 'eliminar_huesped' huesped.id %}" class="btn btn-danger btn-sm"
+                            title="Eliminar {{ huesped.nombre }}"><i class="bi bi-trash3-fill"></i></a>
+
                         {% if huesped.habilitado %}
                         <button type="button" class="btn btn-warning btn-sm cambiar-estado"
                             data-url="{% url 'cambiar_estado_huesped' huesped.id %}" data-current="true"

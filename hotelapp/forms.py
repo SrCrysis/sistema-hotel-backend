@@ -193,3 +193,83 @@ class ReservaForm(forms.ModelForm):
         if entrada and salida and salida <= entrada:
             self.add_error('fecha_salida', 'La fecha de salida debe ser posterior a la fecha de entrada.')
         return datos
+
+class EstadoHabitacionForm(forms.ModelForm):
+    class Meta:
+        model = mo.EstadoHabitacion
+        fields = ['estado', 'descripcion']
+        widgets = {
+            'estado': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Nombre del estado...',
+                    'type': 'text'
+                }
+            ),
+            'descripcion': forms.Textarea(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Descripción del estado...',
+                    'rows': 3
+                }
+            ),
+        }
+
+
+class UbicacionHabitacionForm(forms.ModelForm):
+    class Meta:
+        model = mo.UbicacionHabitacion
+        fields = ['codigo', 'ubicacion', 'descripcion']
+        widgets = {
+            'codigo': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Código (ej: P1)...',
+                    'type': 'text'
+                }
+            ),
+            'ubicacion': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Ubicación (ej: Piso 1)...',
+                    'type': 'text'
+                }
+            ),
+            'descripcion': forms.Textarea(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Descripción de la ubicación...',
+                    'rows': 3
+                }
+            ),
+        }
+
+
+class DireccionForm(forms.ModelForm):
+    class Meta:
+        model = mo.Direccion
+        fields = ['comuna', 'calle', 'numero', 'departamento']
+        widgets = {
+            'comuna': forms.Select(attrs={'class': 'form-select'}),
+            'calle': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Calle...',
+                    'type': 'text'
+                }
+            ),
+            'numero': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Número...',
+                    'type': 'text'
+                }
+            ),
+            'departamento': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Departamento u oficina...',
+                    'type': 'text'
+                }
+            ),
+        }

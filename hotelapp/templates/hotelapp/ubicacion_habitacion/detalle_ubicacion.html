@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Detalle Ubicación de Habitación</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Detalle: {{ object }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <div class="col">
+        <table class="table table-bordered">
+            <tr><th>Id</th><td>{{ object.id }}</td></tr>
+            <tr><th>Código</th><td>{{ object.codigo }}</td></tr>
+            <tr><th>Ubicación</th><td>{{ object.ubicacion }}</td></tr>
+            <tr><th>Descripción</th><td>{{ object.descripcion|default_if_none:"" }}</td></tr>
+            <tr><th>Habilitado</th><td>{% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</td></tr>
+            <tr><th>Fecha de creación</th><td>{{ object.created_at }}</td></tr>
+            <tr><th>Última actualización</th><td>{{ object.updated_at }}</td></tr>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <a href="{% url 'listado_ubicaciones' %}" class="btn btn-info">Volver</a>
+        <a href="{% url 'actualizar_ubicacion' object.id %}" class="btn btn-success">Editar</a>
+    </div>
+</div>
+{% endblock %}

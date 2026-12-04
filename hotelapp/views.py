@@ -260,3 +260,189 @@ class CambiarEstadoHuesped(CambiarEstadoBase):
 class CambiarEstadoReserva(CambiarEstadoBase):
     model = mo.Reserva
     url_listado = 'listado_reservas'
+
+
+class DetalleTipo(DetailView):
+    model = mo.TipoHabitacion
+    template_name = 'hotelapp/tipo_habitacion/detalle_tipo.html'
+
+
+class EliminarTipo(DeleteView):
+    model = mo.TipoHabitacion
+    success_url = reverse_lazy('listado_tipos')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Tipo de Habitación',
+        'url_volver': reverse_lazy('listado_tipos'),
+    }
+
+
+class DetalleHotel(DetailView):
+    model = mo.Hotel
+    template_name = 'hotelapp/hotel/detalle_hotel.html'
+
+
+class EliminarHotel(DeleteView):
+    model = mo.Hotel
+    success_url = reverse_lazy('listado_hoteles')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Hotel',
+        'url_volver': reverse_lazy('listado_hoteles'),
+    }
+
+
+class DetalleHuesped(DetailView):
+    model = mo.Huesped
+    template_name = 'hotelapp/huesped/detalle_huesped.html'
+
+
+class EliminarHuesped(DeleteView):
+    model = mo.Huesped
+    success_url = reverse_lazy('listado_huespedes')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Huésped',
+        'url_volver': reverse_lazy('listado_huespedes'),
+    }
+
+
+class ListadoEstados(ListView):
+    model = mo.EstadoHabitacion
+    template_name = 'hotelapp/estado_habitacion/lista_estados.html'
+
+
+class CrearEstado(CreateView):
+    form_class = fo.EstadoHabitacionForm
+    model = mo.EstadoHabitacion
+    success_url = reverse_lazy('listado_estados')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Agregar Estado de Habitación',
+        'url_volver': reverse_lazy('listado_estados'),
+    }
+
+
+class ActualizarEstado(UpdateView):
+    form_class = fo.EstadoHabitacionForm
+    model = mo.EstadoHabitacion
+    success_url = reverse_lazy('listado_estados')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Editar Estado de Habitación',
+        'url_volver': reverse_lazy('listado_estados'),
+    }
+
+
+class DetalleEstado(DetailView):
+    model = mo.EstadoHabitacion
+    template_name = 'hotelapp/estado_habitacion/detalle_estado.html'
+
+
+class EliminarEstado(DeleteView):
+    model = mo.EstadoHabitacion
+    success_url = reverse_lazy('listado_estados')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Estado de Habitación',
+        'url_volver': reverse_lazy('listado_estados'),
+    }
+
+
+class CambiarEstadoEstado(CambiarEstadoBase):
+    model = mo.EstadoHabitacion
+    url_listado = 'listado_estados'
+
+
+class ListadoUbicaciones(ListView):
+    model = mo.UbicacionHabitacion
+    template_name = 'hotelapp/ubicacion_habitacion/lista_ubicaciones.html'
+
+
+class CrearUbicacion(CreateView):
+    form_class = fo.UbicacionHabitacionForm
+    model = mo.UbicacionHabitacion
+    success_url = reverse_lazy('listado_ubicaciones')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Agregar Ubicación de Habitación',
+        'url_volver': reverse_lazy('listado_ubicaciones'),
+    }
+
+
+class ActualizarUbicacion(UpdateView):
+    form_class = fo.UbicacionHabitacionForm
+    model = mo.UbicacionHabitacion
+    success_url = reverse_lazy('listado_ubicaciones')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Editar Ubicación de Habitación',
+        'url_volver': reverse_lazy('listado_ubicaciones'),
+    }
+
+
+class DetalleUbicacion(DetailView):
+    model = mo.UbicacionHabitacion
+    template_name = 'hotelapp/ubicacion_habitacion/detalle_ubicacion.html'
+
+
+class EliminarUbicacion(DeleteView):
+    model = mo.UbicacionHabitacion
+    success_url = reverse_lazy('listado_ubicaciones')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Ubicación de Habitación',
+        'url_volver': reverse_lazy('listado_ubicaciones'),
+    }
+
+
+class CambiarEstadoUbicacion(CambiarEstadoBase):
+    model = mo.UbicacionHabitacion
+    url_listado = 'listado_ubicaciones'
+
+
+class ListadoDirecciones(ListView):
+    model = mo.Direccion
+    template_name = 'hotelapp/direccion/lista_direcciones.html'
+
+
+class CrearDireccion(CreateView):
+    form_class = fo.DireccionForm
+    model = mo.Direccion
+    success_url = reverse_lazy('listado_direcciones')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Agregar Dirección',
+        'url_volver': reverse_lazy('listado_direcciones'),
+    }
+
+
+class ActualizarDireccion(UpdateView):
+    form_class = fo.DireccionForm
+    model = mo.Direccion
+    success_url = reverse_lazy('listado_direcciones')
+    template_name = 'formulario.html'
+    extra_context = {
+        'titulo': 'Editar Dirección',
+        'url_volver': reverse_lazy('listado_direcciones'),
+    }
+
+
+class DetalleDireccion(DetailView):
+    model = mo.Direccion
+    template_name = 'hotelapp/direccion/detalle_direccion.html'
+
+
+class EliminarDireccion(DeleteView):
+    model = mo.Direccion
+    success_url = reverse_lazy('listado_direcciones')
+    template_name = 'confirmar_eliminar.html'
+    extra_context = {
+        'titulo': 'Eliminar Dirección',
+        'url_volver': reverse_lazy('listado_direcciones'),
+    }
+
+
+class CambiarEstadoDireccion(CambiarEstadoBase):
+    model = mo.Direccion
+    url_listado = 'listado_direcciones'

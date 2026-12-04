@@ -46,6 +46,11 @@
                     <td class="text-center align-middle">
                         <a href="{% url 'actualizar_tipo' tipo.id %}" class="btn btn-success btn-sm"
                             title="Editar {{ tipo.nombre }}"><i class="bi bi-pencil-fill"></i></a>
+                        <a href="{% url 'detalle_tipo' tipo.id %}" class="btn btn-info btn-sm"
+                            title="Detalle {{ tipo.nombre }}"><i class="bi bi-eyeglasses"></i></a>
+                        <a href="{% url 'eliminar_tipo' tipo.id %}" class="btn btn-danger btn-sm"
+                            title="Eliminar {{ tipo.nombre }}"><i class="bi bi-trash3-fill"></i></a>
+
                         {% if tipo.habilitado %}
                         <button type="button" class="btn btn-warning btn-sm cambiar-estado"
                             data-url="{% url 'cambiar_estado_tipo' tipo.id %}" data-current="true"
