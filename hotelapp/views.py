@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
 from rest_framework import viewsets
@@ -74,9 +74,6 @@ class ReservaViewSet(viewsets.ModelViewSet):
     queryset = mo.Reserva.objects.all()
     serializer_class = ser.ReservaSerializer
 
-# ---------------------------------------------------------------------------
-# CRUD web de Habitaciones (vistas de clase)
-# ---------------------------------------------------------------------------
 
 class ListadoHabitaciones(ListView):
     model = mo.Habitacion
@@ -107,9 +104,6 @@ class EliminarHabitacion(DeleteView):
     success_url = reverse_lazy('listado_habitaciones')
     template_name = 'hotelapp/habitacion/eliminar_habitacion.html'
 
-# ---------------------------------------------------------------------------
-# CRUD web de Tipos de habitación
-# ---------------------------------------------------------------------------
 
 class ListadoTipos(ListView):
     model = mo.TipoHabitacion
@@ -137,9 +131,6 @@ class ActualizarTipo(UpdateView):
         'url_volver': reverse_lazy('listado_tipos'),
     }
 
-    # ---------------------------------------------------------------------------
-# CRUD web de Hoteles
-# ---------------------------------------------------------------------------
 
 class ListadoHoteles(ListView):
     model = mo.Hotel
@@ -168,10 +159,6 @@ class ActualizarHotel(UpdateView):
     }
 
 
-# ---------------------------------------------------------------------------
-# CRUD web de Huéspedes
-# ---------------------------------------------------------------------------
-
 class ListadoHuespedes(ListView):
     model = mo.Huesped
     template_name = 'hotelapp/huesped/lista_huespedes.html'
@@ -198,11 +185,7 @@ class ActualizarHuesped(UpdateView):
         'url_volver': reverse_lazy('listado_huespedes'),
     }
 
-
-# ---------------------------------------------------------------------------
-# CRUD web de Reservas
-# ---------------------------------------------------------------------------
-
+    
 class ListadoReservas(ListView):
     model = mo.Reserva
     template_name = 'hotelapp/reserva/lista_reservas.html'
@@ -243,3 +226,37 @@ class EliminarReserva(DeleteView):
         'titulo': 'Eliminar Reserva',
         'url_volver': reverse_lazy('listado_reservas'),
     }
+
+class CambiarEstadoBase(UpdateView):
+    fields = ['habilitado']
+    http_method_names = ['post']
+    url_listado = None
+
+    def form_valid(self, form):
+        self.object = form.save()
+        return redirect(self.url_listado)
+
+
+class CambiarEstadoHabitacion(CambiarEstadoBase):
+    model = mo.Habitacion
+    url_listado = 'listado_habitaciones'
+
+
+class CambiarEstadoTipo(CambiarEstadoBase):
+    model = mo.TipoHabitacion
+    url_listado = 'listado_tipos'
+
+
+class CambiarEstadoHotel(CambiarEstadoBase):
+    model = mo.Hotel
+    url_listado = 'listado_hoteles'
+
+
+class CambiarEstadoHuesped(CambiarEstadoBase):
+    model = mo.Huesped
+    url_listado = 'listado_huespedes'
+
+
+class CambiarEstadoReserva(CambiarEstadoBase):
+    model = mo.Reserva
+    url_listado = 'listado_reservas'

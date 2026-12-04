@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}
 <title>Listado de Huéspedes</title>
@@ -21,6 +22,7 @@
 
 <div class="row">
     <div class="col">
+                {% csrf_token %}
         <table class="table table-striped table-hover" id="huespedes">
             <thead>
                 <tr>
@@ -48,6 +50,15 @@
                     <td class="text-center align-middle">
                         <a href="{% url 'actualizar_huesped' huesped.id %}" class="btn btn-success btn-sm"
                             title="Editar {{ huesped }}"><i class="bi bi-pencil-fill"></i></a>
+                        {% if huesped.habilitado %}
+                        <button type="button" class="btn btn-warning btn-sm cambiar-estado"
+                            data-url="{% url 'cambiar_estado_huesped' huesped.id %}" data-current="true"
+                            title="Deshabilitar"><i class="bi bi-slash-circle"></i></button>
+                        {% else %}
+                        <button type="button" class="btn btn-secondary btn-sm cambiar-estado"
+                            data-url="{% url 'cambiar_estado_huesped' huesped.id %}" data-current="false"
+                            title="Habilitar"><i class="bi bi-check-circle"></i></button>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
@@ -58,6 +69,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'js/cambiar_estado.js' %}"></script>
 <script>
     window.onload = function () {
         $('#huespedes').DataTable({
